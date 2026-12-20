@@ -1,75 +1,139 @@
-# CarScan AI
+# CarScan AI — Web Application
 
-CarScan AI is a unified web application that integrates a computer vision-based car damage detection system with an AI-driven multi-agent cost estimation pipeline. The application provides a seamless, professional end-to-end insurance adjustment workflow, from scanning vehicle damage to generating comprehensive repair estimates.
+<p align="left">
+  <img src="https://img.shields.io/badge/Python-3.9+-3776AB?style=flat-square&logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Vision-YOLOv8-00D4AA?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Agents-LangChain%20%2B%20LangGraph-1C3C3C?style=flat-square"/>
+  <img src="https://img.shields.io/badge/LLM-Google%20Gemini-4285F4?style=flat-square&logo=google&logoColor=white"/>
+</p>
 
-## Features
+**CarScan AI (Web)** is a full-stack web application that combines **YOLOv8 computer vision** for automated vehicle damage detection with a **LangChain / LangGraph multi-agent pipeline** for real-time repair cost estimation. Built to streamline the insurance adjustment workflow from photo upload to downloadable PDF repair estimates.
 
-- **Damage Detection:** Upload car images and let the AI instantly detect damaged parts using YOLOv8.
-- **Cost Estimation:** Employs an intelligent multi-agent pipeline (via LangChain & LangGraph) to analyze the damage, fetch real-time parts pricing, and calculate labor rates based on your location.
-- **Unified Dashboard:** A beautiful, responsive, and easy-to-use frontend powered by Tailwind CSS-inspired styling and Vanilla JavaScript.
-- **Report Generation:** Export comprehensive repair estimations to PDF effortlessly.
+> Looking for the cross-platform mobile version? See [`carscan-ai-mobile`](https://github.com/PradeepSomannavar/carscan-ai-mobile).
+
+---
+
+## Key Features
+
+- **Automated Damage Detection (YOLOv8):** Upload vehicle photos to instantly detect damaged components with bounding boxes and confidence annotations.
+- **Multi-Agent Cost Estimation (LangChain + LangGraph):** Orchestrates specialized AI agents powered by Google Gemini and Tavily web search to research real-time parts pricing and regional labor rates.
+- **Unified Web Dashboard:** Responsive browser interface (`static/index.html` & `static/estimate.html`) covering the full workflow from damage scanning to cost breakdown.
+- **PDF Report Export:** Generate and download structured repair estimation reports directly from the web UI.
+
+---
+
+## Workflow Architecture
+
+```text
+User Uploads Vehicle Image (Web UI)
+        │
+        ▼
+FastAPI Backend (main.py)
+        │
+        ├──► YOLOv8 Model (models/) ──► Annotated Damage Detection & Bounding Boxes
+        │
+        └──► LangGraph Multi-Agent Pipeline (cost_agents.py)
+                 ├── Google Gemini LLM Reasoning
+                 ├── Tavily Live Parts & Labor Search
+                 └── Structured Repair Cost Estimate & PDF Report
+```
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Backend** | Python, FastAPI, Uvicorn |
+| **Computer Vision** | YOLOv8 (Ultralytics), OpenCV |
+| **AI Agent Orchestration** | LangChain, LangGraph |
+| **LLM & Search** | Google Gemini API, Tavily Search API |
+| **Frontend** | HTML5, CSS3 (Tailwind-inspired styling), Vanilla JavaScript |
+
+---
 
 ## Project Structure
 
-- `main.py`: The core FastAPI application serving both static assets and API endpoints.
-- `cost_agents.py`: Contains the LangChain agents and LangGraph state logic used for the advanced cost estimation pipeline.
-- `static/`: Contains the frontend UI files including `index.html` (Damage Detection) and `estimate.html` (Cost Estimation dashboard) along with CSS styles.
-- `requirements.txt`: Project dependencies.
+```text
+carscan-ai-web/
+├── main.py             # FastAPI server serving API endpoints and static frontend
+├── cost_agents.py      # LangChain agents and LangGraph state workflow for cost estimation
+├── models/             # Trained YOLOv8 weights for vehicle damage detection
+├── static/             # Web UI (index.html, estimate.html, styles, scripts)
+├── requirements.txt    # Python dependencies
+└── README.md
+```
 
-## Prerequisites
+---
+
+## Getting Started
+
+### Prerequisites
 
 - Python 3.9+
-- A Google Gemini API key (for the LLM powered cost-agents)
-- A Tavily API key (for web search capabilities in agents)
+- A **Google Gemini API key** (for LLM-powered estimation agents)
+- A **Tavily API key** (for real-time web search of replacement part prices)
 
-## Setup & Installation
+### 1. Clone the Repository
 
-1. **Clone the repository (or navigate to the project directory):**
-   ```bash
-   git clone https://github.com/PradeepSomannavar/Proj.git
-   cd Proj
-   ```
+```bash
+git clone https://github.com/PradeepSomannavar/carscan-ai-web.git
+cd carscan-ai-web
+```
 
-2. **Create and activate a virtual environment (recommended):**
-   ```bash
-   # Windows
-   python -m venv venv
-   .\venv\Scripts\activate
-   
-   # macOS/Linux
-   python3 -m venv venv
-   source venv/bin/activate
-   ```
+### 2. Create and Activate a Virtual Environment
 
-3. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+# Windows
+python -m venv venv
+.\venv\Scripts\activate
 
-4. **Environment Variables:**
-   Create a `.env` file in the project root directory and add the following keys. Example:
-   ```env
-   GOOGLE_API_KEY="your_google_gemini_api_key"
-   TAVILY_API_KEY="your_tavily_api_key"
-   ```
+# macOS / Linux
+python -m venv venv
+source venv/bin/activate
+```
 
-## Running the Application
+### 3. Install Dependencies
 
-1. **Start the FastAPI server:**
-   You can run the application directly using python, which will invoke `uvicorn` under the hood on port 8000:
-   ```bash
-   python main.py
-   ```
-   *Alternatively, run it explicitly with uvicorn:*
-   ```bash
-   uvicorn main:app --reload --host 0.0.0.0 --port 8000
-   ```
+```bash
+pip install -r requirements.txt
+```
 
-2. **Access the application:**
-   Open your browser and navigate to:
-   [http://localhost:8000](http://localhost:8000)
+### 4. Configure Environment Variables
+
+Create a `.env` file in the project root:
+
+```env
+GOOGLE_API_KEY="your_google_gemini_api_key"
+TAVILY_API_KEY="your_tavily_api_key"
+```
+
+### 5. Run the Application
+
+```bash
+python main.py
+```
+
+Or run directly with Uvicorn:
+
+```bash
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Open your browser at **[http://localhost:8000](http://localhost:8000)**.
+
+---
 
 ## Usage
-- On the **Damage Detection** page, upload an image of a damaged car to receive instantly mapped bounding boxes highlighting the damaged areas.
-- Proceed to the **Estimation Dashboard** where you can confirm the discovered damages, specify the make/model and location, and prompt the AI agents to research real-time cost estimations for replacement parts and labor.
-- Once the pipeline finishes processing, review the generated report right from the interface.
+
+1. **Damage Detection:** Open the Damage Detection page and upload a vehicle photo to inspect YOLOv8 bounding boxes highlighting damaged areas.
+2. **Cost Estimation:** Continue to the Estimation Dashboard, confirm detected damages, enter the vehicle make/model and location, and trigger the multi-agent estimator.
+3. **Report Review & Export:** Review the itemized parts and labor breakdown and export the report as a PDF.
+
+---
+
+## Author
+
+**Pradeep Somannavar**  
+[GitHub](https://github.com/PradeepSomannavar) · [carscan-ai-web](https://github.com/PradeepSomannavar/carscan-ai-web)
