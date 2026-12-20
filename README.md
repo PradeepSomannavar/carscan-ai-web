@@ -36,11 +36,11 @@ flowchart LR
         EXT["Google Gemini + Tavily Search<br/>+ BeautifulSoup Scraper"]
     end
 
-    IDX -->|Image Upload| DET --> YOLO --> IDX
+    IDX -->|"Image Upload"| DET --> YOLO --> IDX
     IDX --> PDF1
-    EST -->|Damage PDF(s)| ING --> POOL --> AG
+    EST -->|"Damage PDFs"| ING --> POOL --> AG
     AG <--> EXT
-    POOL -->|Event Queue| SSE --> EST
+    POOL -->|"Event Queue"| SSE --> EST
     EST --> PDF2
 ```
 
